@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1080541284473",
+    "project_id": "ecokids-387bc",
+    "storage_bucket": "ecokids-387bc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1080541284473:android:78e160d56a92c84ab1aca8",
+        "android_client_info": {
+          "package_name": "com.example.eco_kids"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDP_vNoWKck5Jvzwj0cseLUC2fQELZRliI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
