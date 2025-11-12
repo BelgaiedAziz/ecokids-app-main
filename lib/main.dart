@@ -1,4 +1,5 @@
 import 'package:eco_kids/core/auth/presentation/login/login_page.dart';
+import 'package:eco_kids/core/home/home.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -20,9 +21,18 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'EcoKids',
       theme: ThemeData(
+        fontFamily: 'Poppins',
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        textTheme: Theme.of(context).textTheme.apply(
+          fontFamily: 'Poppins',
+        ),
       ),
-      home: const RegisterPage(),
+      initialRoute: '/register',
+      routes: {
+        '/register': (context) => const RegisterPage(),
+        '/login': (context) => const LoginPage(),
+        '/home': (context) => const HomePage(),
+      },
     );
   }
 }

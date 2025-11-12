@@ -238,11 +238,6 @@ class _LoginPageState extends State<LoginPage> {
                         icon: const Icon(Icons.apple, color: Colors.black),
                         label: const Text("Apple"),
                       ),
-                      OutlinedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(Icons.facebook, color: Colors.blue),
-                        label: const Text("Facebook"),
-                      ),
                     ],
                   ),
                   const SizedBox(height: 40),

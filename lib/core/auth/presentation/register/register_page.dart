@@ -296,11 +296,6 @@ class _RegisterPageState extends State<RegisterPage> {
                         icon: const Icon(Icons.apple, color: Colors.black),
                         label: const Text("Apple"),
                       ),
-                      OutlinedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(Icons.facebook, color: Colors.blue),
-                        label: const Text("Facebook"),
-                      ),
                     ],
                   ),
                   const SizedBox(height: 40),
@@ -315,7 +310,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          Navigator.pushNamed(context, '/login');
+                          Navigator.pushReplacementNamed(context, '/login');
                         },
                         child: const Text(
                           "Log in",
