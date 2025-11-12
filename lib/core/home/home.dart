@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../features/01_quiz_play/presentation/screens/quiz_list_page.dart';
 import '../widgets/bottom_nav_bar.dart';
 
 // --- HOME PAGE WITH BOTTOM NAVIGATION ---
@@ -16,7 +17,6 @@ class _HomePageState extends State<HomePage> {
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
-      // You can add navigation logic here if you want to switch pages
     });
   }
 
@@ -26,28 +26,28 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         bottom: true,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.only(top: 60, bottom: 60), // increased bottom padding
+          padding: const EdgeInsets.only(top: 60, bottom: 60),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               // --- Header Section ---
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: _HeaderSection(),
               ),
               const SizedBox(height: 25),
 
               // --- XP Progress Card ---
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
                 child: _XPProgressCard(),
               ),
               const SizedBox(height: 30),
 
               // --- Featured Categories ---
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: const Text(
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: Text(
                   'Featured Categories',
                   style: TextStyle(
                     fontSize: 22,
@@ -57,13 +57,13 @@ class _HomePageState extends State<HomePage> {
                 ),
               ),
               const SizedBox(height: 15),
-              _CategoryGrid(),
+              const _CategoryGrid(),
               const SizedBox(height: 30),
 
               // --- Available Quizzes ---
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                child: const Text(
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20.0),
+                child: Text(
                   'Available Quizzes',
                   style: TextStyle(
                     fontSize: 22,
@@ -118,7 +118,6 @@ class _HomePageState extends State<HomePage> {
       ),
     );
   }
-
 }
 
 // --- Header Section ---
@@ -161,7 +160,7 @@ class _HeaderSection extends StatelessWidget {
                 color: Colors.grey.withOpacity(0.1),
                 spreadRadius: 2,
                 blurRadius: 5,
-                offset: Offset(0, 3),
+                offset: const Offset(0, 3),
               ),
             ],
           ),
@@ -185,7 +184,8 @@ class _XPProgressCard extends StatelessWidget {
     const int currentXp = 280;
     const int level2Start = 200;
     const int level3Start = 500;
-    final double progress = (currentXp - level2Start) / (level3Start - level2Start);
+    final double progress =
+    ((currentXp - level2Start) / (level3Start - level2Start)).clamp(0.0, 1.0);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -194,10 +194,10 @@ class _XPProgressCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: Color(0xFFFFD700).withOpacity(0.3),
+            color: const Color(0xFFFFD700).withOpacity(0.3),
             spreadRadius: 2,
             blurRadius: 10,
-            offset: Offset(0, 5),
+            offset: const Offset(0, 5),
           ),
         ],
       ),
@@ -206,7 +206,7 @@ class _XPProgressCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Color(0xFFFF8C00),
+              color: const Color(0xFFFF8C00),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(
@@ -239,11 +239,11 @@ class _XPProgressCard extends StatelessWidget {
                       ),
                     ),
                     FractionallySizedBox(
-                      widthFactor: progress.clamp(0.0, 1.0),
+                      widthFactor: progress,
                       child: Container(
                         height: 10,
                         decoration: BoxDecoration(
-                          color: Color(0xFFFFD700),
+                          color: const Color(0xFFFFD700),
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
@@ -254,8 +254,12 @@ class _XPProgressCard extends StatelessWidget {
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Level 2', style: TextStyle(fontSize: 12, color: Color(0xFF808e9b))),
-                    Text('Level 3', style: TextStyle(fontSize: 12, color: Color(0xFF808e9b))),
+                    Text('Level 2',
+                        style:
+                        TextStyle(fontSize: 12, color: Color(0xFF808e9b))),
+                    Text('Level 3',
+                        style:
+                        TextStyle(fontSize: 12, color: Color(0xFF808e9b))),
                   ],
                 ),
               ],
@@ -274,10 +278,10 @@ class _CategoryGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categories = [
-      {'icon': Icons.pets, 'label': 'Animals', 'color': Color(0xFFE55A38)},
-      {'icon': Icons.filter_hdr, 'label': 'Seasons', 'color': Color(0xFF795548)},
-      {'icon': Icons.eco, 'label': 'Ecosystems', 'color': Color(0xFFF9A825)},
-      {'icon': Icons.public, 'label': 'Sky & Space', 'color': Color(0xFF03A9F4)},
+      {'icon': Icons.pets, 'label': 'Animals', 'color': const Color(0xFFE55A38)},
+      {'icon': Icons.filter_hdr, 'label': 'Seasons', 'color': const Color(0xFF795548)},
+      {'icon': Icons.eco, 'label': 'Ecosystems', 'color': const Color(0xFFF9A825)},
+      {'icon': Icons.public, 'label': 'Sky & Space', 'color': const Color(0xFF03A9F4)},
     ];
 
     return SizedBox(
@@ -286,7 +290,7 @@ class _CategoryGrid extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20.0),
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 15),
+        separatorBuilder: (_, __) => const SizedBox(width: 15),
         itemBuilder: (context, index) {
           final category = categories[index];
           return _CategoryItem(
@@ -313,34 +317,44 @@ class _CategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Container(
-          width: 70,
-          height: 70,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(35),
-            boxShadow: [
-              BoxShadow(
-                color: color.withOpacity(0.3),
-                blurRadius: 8,
-                offset: Offset(0, 4),
-              ),
-            ],
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => QuizListPage(categoryName: label),
           ),
-          child: Icon(icon, color: Colors.white, size: 35),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            color: Color(0xFF1E272E),
-            fontWeight: FontWeight.w500,
+        );
+      },
+      child: Column(
+        children: <Widget>[
+          Container(
+            width: 70,
+            height: 70,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(35),
+              boxShadow: [
+                BoxShadow(
+                  color: color.withOpacity(0.3),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Icon(icon, color: Colors.white, size: 35),
           ),
-        ),
-      ],
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              fontSize: 14,
+              color: Color(0xFF1E272E),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
