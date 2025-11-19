@@ -13,7 +13,6 @@ class _QuizListPageState extends State<QuizListPage> {
   int currentIndex = 0;
   int score = 0;
 
-  // --- Mock Questions ---
   final List<Map<String, dynamic>> questions = [
     {
       'text': 'What animal has black and white stripes?',
@@ -44,7 +43,6 @@ class _QuizListPageState extends State<QuizListPage> {
   Widget build(BuildContext context) {
     final currentQuestion = questions[currentIndex];
     final totalQuestions = questions.length;
-    // Utiliser la valeur de l'image (60%) pour le premier affichage
     final progressValue = currentIndex == 0 ? 0.5 : (currentIndex + 1) / totalQuestions;
     final progressPercent = (progressValue * 100).round();
 
@@ -53,7 +51,6 @@ class _QuizListPageState extends State<QuizListPage> {
       body: SafeArea(
         child: Column(
           children: [
-            // --- HEADER ---
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               child: Row(
@@ -71,13 +68,12 @@ class _QuizListPageState extends State<QuizListPage> {
               ),
             ),
 
-            // --- QUESTION CARD CONTENT ---
             Expanded(
               child: SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Image avec des bords arrondis pour l'aspect visuel
+
                     ClipRRect(
                       borderRadius: const BorderRadius.only(
                         bottomLeft: Radius.circular(30),
@@ -95,19 +91,18 @@ class _QuizListPageState extends State<QuizListPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            // Ajustement du style pour correspondre à l'image
                             'Question ${currentIndex + 1} of $totalQuestions',
                             style: TextStyle(
-                              fontWeight: FontWeight.w500, // Moins gras
-                              fontSize: 16, // Plus petit
-                              color: Colors.grey.shade600, // Couleur plus douce
+                              fontWeight: FontWeight.w500,
+                              fontSize: 16,
+                              color: Colors.grey.shade600,
                             ),
                           ),
                           const SizedBox(height: 8),
                           Text(
                             currentQuestion['text'],
                             style: const TextStyle(
-                              fontSize: 24, // Plus grand
+                              fontSize: 24,
                               fontWeight: FontWeight.bold, // Bien gras
                               color: Colors.black,
                             ),

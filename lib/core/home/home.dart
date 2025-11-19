@@ -1,8 +1,70 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/01_quiz_play/presentation/screens/quiz_list_page.dart';
 import '../widgets/bottom_nav_bar.dart';
 
-// --- HOME PAGE WITH BOTTOM NAVIGATION ---
+// ---------------- HEADER SECTION ----------------
+
+class _HeaderSection extends StatelessWidget {
+  final String userName;
+
+  const _HeaderSection({required this.userName});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: <Widget>[
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Text(
+              'Hello $userName !',
+              style: const TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1E272E),
+              ),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Nice to see you again',
+              style: TextStyle(
+                fontSize: 16,
+                color: Color(0xFF808e9b),
+              ),
+            ),
+          ],
+        ),
+        Container(
+          padding: const EdgeInsets.all(8.0),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.1),
+                spreadRadius: 2,
+                blurRadius: 5,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: const Icon(
+            Icons.notifications_none,
+            color: Color(0xFF1E272E),
+            size: 28,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+// ---------------- HOME PAGE ----------------
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -13,7 +75,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _selectedIndex = 0;
 
-  // Handle bottom nav item taps
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
@@ -22,6 +83,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthProvider>();
+    final userName = auth.user?.name ?? "Kid";
+
     return Scaffold(
       body: SafeArea(
         bottom: true,
@@ -31,9 +95,9 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               // --- Header Section ---
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20.0),
-                child: _HeaderSection(),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                child: _HeaderSection(userName: userName),
               ),
               const SizedBox(height: 25),
 
@@ -74,24 +138,25 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(height: 15),
 
-              _QuizCard(
-                imageColor: const Color(0xFFFFD700),
+              // QUIZ CARDS
+              const _QuizCard(
+                imageColor: Color(0xFFFFD700),
                 quizTitle: 'Animal Basics',
                 quizSubtitle: 'Learn to recognize common animals.',
                 level: 1,
                 questions: 8,
                 xpReward: 100,
               ),
-              _QuizCard(
-                imageColor: const Color(0xFF4CAF50),
+              const _QuizCard(
+                imageColor: Color(0xFF4CAF50),
                 quizTitle: 'Wildlife Wonders',
                 quizSubtitle: 'Discover wild animals from rivers.',
                 level: 2,
                 questions: 10,
                 xpReward: 150,
               ),
-              _QuizCard(
-                imageColor: const Color(0xFFFF69B4),
+              const _QuizCard(
+                imageColor: Color(0xFFFF69B4),
                 quizTitle: 'Animal Habitats',
                 quizSubtitle: 'Match the animal with the place.',
                 level: 3,
@@ -103,7 +168,6 @@ class _HomePageState extends State<HomePage> {
         ),
       ),
 
-      // --- Floating Action Button ---
       floatingActionButton: CameraFab(
         onPressed: () {
           debugPrint("Camera FAB pressed");
@@ -111,7 +175,6 @@ class _HomePageState extends State<HomePage> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
-      // --- Bottom Navigation Bar ---
       bottomNavigationBar: EcoKidsBottomNavBar(
         selectedIndex: _selectedIndex,
         onItemTapped: _onItemTapped,
@@ -120,62 +183,8 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
-// --- Header Section ---
-class _HeaderSection extends StatelessWidget {
-  const _HeaderSection();
+// ---------------- XP CARD ----------------
 
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: <Widget>[
-        const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              'Hello John !',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1E272E),
-              ),
-            ),
-            SizedBox(height: 4),
-            Text(
-              'Nice to see you again',
-              style: TextStyle(
-                fontSize: 16,
-                color: Color(0xFF808e9b),
-              ),
-            ),
-          ],
-        ),
-        Container(
-          padding: const EdgeInsets.all(8.0),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.1),
-                spreadRadius: 2,
-                blurRadius: 5,
-                offset: const Offset(0, 3),
-              ),
-            ],
-          ),
-          child: const Icon(
-            Icons.notifications_none,
-            color: Color(0xFF1E272E),
-            size: 28,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// --- XP Progress Card ---
 class _XPProgressCard extends StatelessWidget {
   const _XPProgressCard();
 
@@ -184,8 +193,10 @@ class _XPProgressCard extends StatelessWidget {
     const int currentXp = 280;
     const int level2Start = 200;
     const int level3Start = 500;
+
     final double progress =
-    ((currentXp - level2Start) / (level3Start - level2Start)).clamp(0.0, 1.0);
+    ((currentXp - level2Start) / (level3Start - level2Start))
+        .clamp(0.0, 1.0);
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -254,12 +265,14 @@ class _XPProgressCard extends StatelessWidget {
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Level 2',
-                        style:
-                        TextStyle(fontSize: 12, color: Color(0xFF808e9b))),
-                    Text('Level 3',
-                        style:
-                        TextStyle(fontSize: 12, color: Color(0xFF808e9b))),
+                    Text(
+                      'Level 2',
+                      style: TextStyle(fontSize: 12, color: Color(0xFF808e9b)),
+                    ),
+                    Text(
+                      'Level 3',
+                      style: TextStyle(fontSize: 12, color: Color(0xFF808e9b)),
+                    ),
                   ],
                 ),
               ],
@@ -271,7 +284,8 @@ class _XPProgressCard extends StatelessWidget {
   }
 }
 
-// --- Category Grid ---
+// ---------------- CATEGORY GRID ----------------
+
 class _CategoryGrid extends StatelessWidget {
   const _CategoryGrid();
 
@@ -359,7 +373,8 @@ class _CategoryItem extends StatelessWidget {
   }
 }
 
-// --- Quiz Card ---
+// ---------------- QUIZ CARD ----------------
+
 class _QuizCard extends StatelessWidget {
   final Color imageColor;
   final String quizTitle;
